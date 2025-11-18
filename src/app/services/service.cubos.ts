@@ -69,11 +69,11 @@ export class ServiceCubos {
 
     }
 
-    postPedido(cubo: Cubo): Observable<any> {
-        let request = "api/compra/insertarpedido/" + cubo.idCubo;
-        let json = JSON.stringify(cubo);
+    postPedido(idcubo: any): Observable<any> {
+        let request = "api/compra/insertarpedido/" + idcubo;
+
         let header = new HttpHeaders().set("Authorization", "bearer " + this.token);
         let url = environment.urlApiCubos + request;
-        return this._http.post(url, json, { headers: header });
+        return this._http.post(url, "", { headers: header });
     }
 }

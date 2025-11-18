@@ -35,7 +35,9 @@ export class LoginCubos implements OnInit {
 
     this._service.loginUsuario(usuario).subscribe(response => {
       this._service.token = response.response;
-      this._router.navigate(["/perfil"]);
+      localStorage.setItem("token", response.response);
+      this._router.navigate(["/perfil"]).then(() => window.location.reload());
+
     })
   }
 }

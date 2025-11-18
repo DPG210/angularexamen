@@ -32,7 +32,7 @@ export class PedidoCubos implements OnInit {
   }
 
   realizarPedido(): void {
-    let cubo = this.selectCubo.nativeElement
+    let cubo = this.selectCubo.nativeElement.value
     this._service.postPedido(cubo).subscribe(response => {
       this._router.navigate(['/compras']);
     })

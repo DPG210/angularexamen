@@ -1,7 +1,7 @@
 <div>
     <select #selectcubo name="selectcubo" id="">
         @for(cubo of cubos;track cubo){
-        <option value="cubo">{{cubo.nombre}}</option>
+        <option value={{cubo.idCubo}}>{{cubo.nombre}}</option>
         }
     </select>
     <button (click)="realizarPedido()">Realizar Pedido</button>
