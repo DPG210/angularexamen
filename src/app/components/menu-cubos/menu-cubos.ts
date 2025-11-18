@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import { ServiceCubos } from '../../services/service.cubos';
+import { Cubo } from '../../models/Cubo';
 
 
 @Component({
@@ -8,6 +10,22 @@ import { RouterModule } from '@angular/router';
   templateUrl: './menu-cubos.html',
   styleUrl: './menu-cubos.css',
 })
-export class MenuCubos {
+export class MenuCubos implements OnInit {
+  public marcas!: Array<any>
+  public cubos!: Array<Cubo>
 
+  constructor(private _service: ServiceCubos) { }
+
+  ngOnInit(): void {
+    this._service.getMarcas().subscribe(response => {
+      this.marcas = response
+    }
+
+    )
+
+  }
+
+  cerrarSesion(): void {
+    this._service.token = "";
+  }
 }

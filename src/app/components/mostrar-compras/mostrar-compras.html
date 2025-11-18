@@ -1,1 +1,22 @@
-<p>mostrar-compras works!</p>
+<div>
+    <table>
+        <thead>
+            <tr>
+                <th>Pedido</th>
+                <th>ID Cubo</th>
+                <th>fecha Pedido</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for(compra of compras; track compra){
+            <tr>
+                <td>{{ compra.idPedido }}</td>
+                <td>{{ compra.idCubo }}</td>
+                <td>{{ compra.fechaPedido }}</td>
+            </tr>
+            }
+        </tbody>
+    </table>
+    <button (click)="volverPerfil()">Volver al perfil</button>
+    <button (click)="comprarCubo()">Realizar pedido</button>
+</div>

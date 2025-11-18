@@ -1,1 +1,10 @@
-<p>login-cubos works!</p>
+<div>
+    <h1>Login Alumnos</h1>
+    <form #loginForm="ngForm">
+        <label for="">Usuaio</label><br>
+        <input type="text" #cajanom name="cajanom"><br>
+        <label for="">Password</label><br>
+        <input type="text" #cajapass name="cajapass"><br>
+        <button (click)="loginUsuarioA()">Iniciar Sesion</button>
+    </form>
+</div>

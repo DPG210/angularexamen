@@ -1,1 +1,26 @@
-<p>detalles-cubo works!</p>
+<div>
+    <table v-if="cubos">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Marca</th>
+                <th>Imagen</th>
+                <th>Precio</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            <tr>
+                <td>{{ cubo.nombre }}</td>
+                <td>{{ cubo.marca }}</td>
+                <td>
+                    <img [src]="cubo.imagen" alt="" style="width: 100px; height: 100px;">
+                </td>
+                <td>{{ cubo.precio }}</td>
+
+            </tr>
+
+        </tbody>
+    </table>
+    <a [routerLink]="['/']">Home</a>
+</div>

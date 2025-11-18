@@ -1,1 +1,28 @@
-<p>marcas-cubos works!</p>
+<div>
+    <h1>Home Cubos</h1>
+    <table v-if="cubos">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Marca</th>
+                <th>Imagen</th>
+                <th>Precio</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for(cubo of cubos; track cubo){
+            <tr>
+                <td>{{ cubo.nombre }}</td>
+                <td>{{ cubo.marca }}</td>
+                <td>
+                    <img [src]="cubo.imagen" alt="" style="width: 100px; height: 100px;">
+                </td>
+                <td>{{ cubo.precio }}</td>
+                <td>
+                    <a [routerLink]="['/detalles/',cubo.idCubo]" class="btn btn-info">Detalles</a>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>
